@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Statistik · SIG Biofarmaka Semarang</title>
+    <meta
+      name="description"
+      content="Statistik produksi tanaman biofarmaka Kota Semarang: perbandingan 2024–2025 dan selisih per kecamatan."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Lewati ke konten</a>
+    <header id="site-nav"></header>
+    <main id="main">
+      <div class="wrap">
+        <header class="page-head">
+          <p class="eyebrow">Ringkasan &amp; perbandingan · 2024–2025</p>
+          <h1>Statistik biofarmaka</h1>
+          <p class="lead">
+            Lihat gambaran kota, bandingkan angka antartahun, dan temukan
+            perubahan di setiap kecamatan.
+          </p>
+          <p class="note">
+            Cakupan: 16 kecamatan. Satuan: m².
+            <a href="data.html">Buka seluruh angka dalam tabel</a>.
+          </p>
+        </header>
+
+        <section aria-labelledby="summary-heading">
+          <div class="section-heading">
+            <h2 id="summary-heading">Gambaran kota 2025</h2>
+          </div>
+          <div class="kpis" id="ind"></div>
+        </section>
+
+        <section class="blk" aria-labelledby="comparison-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 · Perbandingan tahunan</p>
+              <h2 id="comparison-heading">Perbandingan 2024 dan 2025</h2>
+            </div>
+            <a class="btn ghost" href="data.html">Lihat tabel perbandingan</a>
+          </div>
+          <div class="panel">
+            <div
+              class="tools"
+              role="group"
+              aria-label="Pengaturan diagram perbandingan"
+            >
+              <label for="log"
+                ><input
+                  type="checkbox"
+                  id="log"
+                  aria-describedby="comparison-note"
+                />
+                Skala logaritmik</label
+              >
+              <button
+                class="btn ghost"
+                type="button"
+                data-png="c1"
+                aria-label="Unduh diagram perbandingan 2024 dan 2025 sebagai PNG"
+              >
+                Unduh PNG
+              </button>
+            </div>
+            <div class="chart-frame">
+              <canvas
+                id="c1"
+                height="120"
+                role="img"
+                aria-label="Diagram batang perbandingan angka biofarmaka tahun 2024 dan 2025 untuk 16 kecamatan"
+                aria-describedby="comparison-note"
+                >Lihat angka perbandingan pada
+                <a href="data.html">tabel data kecamatan</a>.</canvas
+              >
+            </div>
+            <p class="note" id="comparison-note">
+              Tinggi batang menunjukkan nilai tiap tahun. Skala logaritmik
+              membantu membandingkan nilai yang berbeda jauh, tetapi nilai 0
+              tidak dapat ditampilkan pada skala ini. Gunakan tabel untuk
+              memeriksa seluruh angka.
+            </p>
+          </div>
+          <p class="insight" id="n1"></p>
+        </section>
+
+        <section class="blk" aria-labelledby="change-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">02 · Arah perubahan</p>
+              <h2 id="change-heading">Selisih per kecamatan</h2>
+            </div>
+            <a class="btn ghost" href="data.html">Lihat tabel selisih</a>
+          </div>
+          <div class="panel">
+            <div class="tools">
+              <button
+                class="btn ghost"
+                type="button"
+                data-png="c2"
+                aria-label="Unduh diagram selisih per kecamatan sebagai PNG"
+              >
+                Unduh PNG
+              </button>
+            </div>
+            <div class="chart-frame" style="height: 600px">
+              <canvas
+                id="c2"
+                height="120"
+                role="img"
+                aria-label="Diagram batang horizontal selisih angka biofarmaka tahun 2025 terhadap 2024 per kecamatan"
+                aria-describedby="change-note"
+                >Lihat nilai selisih pada
+                <a href="data.html">tabel data kecamatan</a>.</canvas
+              >
+            </div>
+            <div class="legend-inline" aria-label="Legenda kelas selisih">
+              <span
+                ><i style="background: var(--map-down-high)"></i>Turun besar (≤
+                −10.000)</span
+              >
+              <span
+                ><i style="background: var(--map-down-low)"></i>Turun kecil
+                (−9.999 – −1)</span
+              >
+              <span><i style="background: var(--map-zero)"></i>Tetap (0)</span>
+              <span
+                ><i style="background: var(--map-up-low)"></i>Naik kecil (1 –
+                9.999)</span
+              >
+              <span
+                ><i style="background: var(--map-up-high)"></i>Naik besar (≥
+                10.000)</span
+              >
+            </div>
+            <p class="note" id="change-note">
+              Selisih = total 2025 − total 2024. Batang ke kanan dari nol
+              berarti naik; ke kiri berarti turun. Sumbu memakai skala
+              simetrik-logaritmik sehingga selisih kecil dan besar tetap
+              terbaca; panjang batang tidak sebanding secara linear dengan
+              angkanya. Nilai 0 berarti tidak ada selisih tercatat, bukan
+              kepastian tidak ada produksi.
+            </p>
+          </div>
+          <p class="insight" id="n2"></p>
+        </section>
+      </div>
+    </main>
+    <footer id="site-footer"></footer>
+    <script src="data/Total2025_1.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="js/statistik.js"></script>
+  </body>
+</html>

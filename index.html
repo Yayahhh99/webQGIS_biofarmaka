@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="SIG Tanaman Biofarmaka Kota Semarang: sebaran dan perubahan produksi per kecamatan, 2024–2025."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>SIG Tanaman Biofarmaka Kota Semarang</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Lewati ke konten</a>
+    <header id="site-nav"></header>
+    <main id="main">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Sistem informasi geografis ·</p>
+            <h1>Memetakan luas panen <em>Biofarmaka</em> Kota Semarang.</h1>
+            <p>
+              Sebaran dan perubahan produksi tanaman biofarmaka di 16 kecamatan
+              Kota Semarang, dibandingkan antara 2024 dan 2025.
+            </p>
+            <div class="cta">
+              <a class="btn" href="peta.html"
+                >Buka peta <span aria-hidden="true">→</span></a
+              >
+              <a class="btn ghost" href="data.html">Lihat data</a>
+            </div>
+            <div class="hero-meta">
+              <span>16 kecamatan</span><span>2024–2025</span
+              ><span>data atribut QGIS</span>
+            </div>
+          </div>
+          <div class="preview-card">
+            <div class="preview-title">
+              <strong>Sebaran produksi, 2025</strong>
+              <span class="badge">Pratinjau peta</span>
+            </div>
+            <div
+              id="preview-map"
+              role="img"
+              aria-label="Pratinjau peta sebaran produksi biofarmaka per kecamatan 2025"
+            ></div>
+            <div class="preview-caption">
+              <span>Produksi per kecamatan m² .</span>
+              <a class="text-link" href="peta.html">Peta lengkap →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap"><div class="kpis" id="kpis"></div></div>
+
+      <section class="blk">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Ringkasan</p>
+              <h2>Temuan utama</h2>
+            </div>
+            <p>Tiga hal yang paling menonjol dari data per kecamatan.</p>
+          </div>
+          <div class="insights-grid" id="insights"></div>
+        </div>
+      </section>
+
+      <section class="blk">
+        <div class="wrap home-analysis">
+          <div class="panel">
+            <div class="panel-title">
+              <div>
+                <p class="eyebrow">Peringkat</p>
+                <h3>Lima kecamatan teratas, 2025</h3>
+              </div>
+              <a class="text-link" href="statistik.html">Statistik →</a>
+            </div>
+            <div class="home-chart">
+              <canvas
+                id="mini"
+                role="img"
+                aria-label="Diagram batang lima kecamatan dengan produksi tertinggi 2025"
+              ></canvas>
+            </div>
+          </div>
+          <div class="explore-card">
+            <span class="orb" aria-hidden="true"></span>
+            <div>
+              <p class="eyebrow">Jelajahi</p>
+              <h2>Peta untuk melihat, tabel untuk memeriksa.</h2>
+              <p>
+                Mulai dari sebaran spasial, turun ke angka per kecamatan, lalu
+                bandingkan dengan diagram. Semua halaman memakai satu dataset
+                yang sama.
+              </p>
+            </div>
+            <a class="btn" href="peta.html"
+              >Jelajahi peta <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="site-footer"></footer>
+    <script src="data/Total2025_1.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const S = SIG,
+          $ = (id) => document.getElementById(id);
+        const up = S.rows.filter((r) => r.status === "Naik").length,
+          dn = S.rows.filter((r) => r.status === "Turun").length,
+          mx = S.top("total2025", 1, 1)[0];
+        const k = [
+          ["Total 2024", S.T24, "m²"],
+          ["Total 2025", S.T25, "m²"],
+          ["Selisih kota", S.T25 - S.T24, "2025 − 2024"],
+          ["Kecamatan naik", up, dn + " turun"],
+        ];
+        $("kpis").innerHTML = k
+          .map(
+            ([l, v, s]) =>
+              `<div class="kpi"><span>${l}</span><b data-count="${Math.abs(v)}">${v < 0 ? "−" : ""}0</b><small>${s}${v < 0 ? " · turun" : ""}</small></div>`,
+          )
+          .join("");
+        document.querySelectorAll("[data-count]").forEach(SIG.countUp);
+        $("insights").innerHTML = S.insights()
+          .map(
+            (t, i) =>
+              `<article class="insight-card"><span class="insight-index">0${i + 1}</span><h3>${S.titles[i]}</h3><p>${t}</p></article>`,
+          )
+          .join("");
+
+        const t = S.top("total2025", 1, 5);
+        new Chart("mini", {
+          type: "bar",
+          data: {
+            labels: t.map((r) => r.kecamatan),
+            datasets: [
+              {
+                label: "2025 (" + S.UNIT + ")",
+                data: t.map((r) => r.total2025),
+                backgroundColor: S.css("--chart-a"),
+                borderRadius: 4,
+                barThickness: 18,
+              },
+            ],
+          },
+          options: {
+            indexAxis: "y",
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: { label: (c) => S.fmt(c.parsed.x) + " " + S.UNIT },
+              },
+            },
+            scales: {
+              x: {
+                grid: { color: S.css("--line") },
+                border: { display: false },
+                ticks: { callback: (v) => S.fmt(v) },
+              },
+              y: { grid: { display: false }, border: { display: false } },
+            },
+          },
+        });
+
+        const el = $("preview-map");
+        if (window.json_Total2025_1 && window.L) {
+          const map = L.map(el, {
+            zoomControl: false,
+            attributionControl: false,
+            dragging: false,
+            scrollWheelZoom: false,
+            doubleClickZoom: false,
+            boxZoom: false,
+            keyboard: false,
+            touchZoom: false,
+          });
+          L.tileLayer("https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution:
+              '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://www.openstreetmap.de/">OpenStreetMap DE</a>',
+          }).addTo(map);
+          const geo = L.geoJSON(window.json_Total2025_1, {
+            style: (f) => ({
+              color: "#000",
+              weight: 1,
+              fillOpacity: 1,
+              fillColor: S.getColorScale("2025")(
+                S.getValueByKecamatan(f.properties.WADMKC, "2025"),
+              ),
+            }),
+            onEachFeature: (f, l) =>
+              l.bindTooltip(String(f.properties.WADMKC), {
+                permanent: true,
+                direction: "center",
+                className: "lbl",
+              }),
+          }).addTo(map);
+          map.fitBounds(geo.getBounds(), { padding: [6, 6] });
+          setTimeout(() => map.invalidateSize(), 150);
+        } else {
+          el.innerHTML =
+            '<p class="note" style="padding:16px">Pratinjau peta tidak termuat. Buka <a href="peta.html">halaman peta</a>.</p>';
+        }
+      });
+    </script>
+  </body>
+</html>
