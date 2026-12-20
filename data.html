@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Data · SIG Biofarmaka Semarang</title>
+    <meta
+      name="description"
+      content="Tabel data produksi tanaman biofarmaka per kecamatan Kota Semarang, 2024–2025, dengan pencarian, filter, dan ekspor."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Lewati ke konten</a>
+    <header id="site-nav"></header>
+    <main id="main">
+      <div class="wrap">
+        <header class="page-head">
+          <p class="eyebrow">Data terbuka untuk ditelusuri · 2024–2025</p>
+          <h1>Data per kecamatan</h1>
+          <p class="lead">
+            Telusuri angka biofarmaka di 16 kecamatan Kota Semarang. Cari
+            wilayah, bandingkan perubahan, atau unduh data untuk analisis lebih
+            lanjut.
+          </p>
+        </header>
+
+        <section class="panel" aria-labelledby="table-heading">
+          <div class="section-heading">
+            <div>
+              <h2 id="table-heading">Tabel perbandingan</h2>
+              <p class="note" id="table-help">
+                Klik judul kolom untuk mengurutkan dan baris kecamatan untuk
+                melihat detail. Total kota mencakup seluruh kecamatan, bukan
+                hanya hasil filter.
+              </p>
+            </div>
+            <a class="btn ghost" href="statistik.html">Lihat statistik</a>
+          </div>
+          <div
+            class="tools"
+            role="group"
+            aria-label="Pencarian, filter, dan ekspor data"
+          >
+            <label for="q">Cari kecamatan</label>
+            <input
+              id="q"
+              type="search"
+              placeholder="Nama kecamatan"
+              aria-controls="body"
+            />
+            <label for="st">Status perubahan</label>
+            <select id="st" aria-controls="body">
+              <option>Semua</option>
+              <option>Naik</option>
+              <option>Turun</option>
+              <option>Tetap</option>
+              <option>Tidak ada data</option>
+            </select>
+            <button class="btn" id="csv" type="button">Ekspor CSV</button>
+            <button class="btn ghost" id="json" type="button">
+              Ekspor JSON
+            </button>
+          </div>
+          <p class="note" id="data-source">Satuan: m².</p>
+          <div
+            class="tbl-wrap"
+            role="region"
+            aria-label="Tabel data biofarmaka per kecamatan"
+            tabindex="0"
+          >
+            <table
+              aria-labelledby="table-heading"
+              aria-describedby="table-help data-source"
+            >
+              <thead>
+                <tr id="head"></tr>
+              </thead>
+              <tbody id="body"></tbody>
+              <tfoot id="foot"></tfoot>
+            </table>
+          </div>
+          <p class="note">
+            Status “Tidak ada data” digunakan saat kedua tahun tercatat 0. Angka
+            0 belum tentu berarti tidak ada produksi. Ekspor CSV dan JSON
+            mencakup seluruh kecamatan.
+          </p>
+        </section>
+      </div>
+
+      <dialog id="dlg" aria-label="Detail data kecamatan">
+        <div id="dlg-body"></div>
+        <form method="dialog">
+          <button class="btn">Tutup</button>
+        </form>
+      </dialog>
+    </main>
+    <footer id="site-footer"></footer>
+    <script src="data/Total2025_1.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/data-page.js"></script>
+  </body>
+</html>

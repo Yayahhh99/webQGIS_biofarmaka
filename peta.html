@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Peta interaktif sebaran produksi tanaman biofarmaka per kecamatan Kota Semarang, 2024, 2025, dan selisihnya."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Peta · SIG Biofarmaka Semarang</title>
+  </head>
+  <body>
+    <a class="skip" href="#map">Lewati ke peta</a>
+    <header id="site-nav"></header>
+    <main id="main">
+      <div class="map-page-head">
+        <div class="wrap">
+          <div>
+            <h1>Peta sebaran biofarmaka</h1>
+            <p>
+              16 kecamatan Kota Semarang · arahkan kursor ke wilayah untuk
+              detail
+            </p>
+          </div>
+          <a class="text-link" href="data.html">Buka tabel data →</a>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="map-shell" id="shell">
+          <div class="map-wrap col">
+            <div class="map-bar">
+              <div class="seg" role="tablist" aria-label="Pilih peta">
+                <button type="button" data-k="2024" role="tab">
+                  Luas Panen 2024
+                </button>
+                <button
+                  type="button"
+                  data-k="2025"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  Luas Panen 2025
+                </button>
+                <button type="button" data-k="selisih" role="tab">
+                  Selisih 2025 − 2024
+                </button>
+              </div>
+              <div class="bar-btns">
+                <button class="btn ghost" id="fs" type="button">
+                  Layar penuh
+                </button>
+                <button class="btn ghost" id="reset" type="button">
+                  Atur ulang
+                </button>
+              </div>
+            </div>
+            <iframe
+              id="mapframe"
+              class="map-frame"
+              title="Peta biofarmaka per kecamatan Kota Semarang"
+              src="peta/peta2025/index.html"
+            ></iframe>
+          </div>
+          <aside class="side">
+            <section id="layer-panel"><h2>Layer</h2></section>
+            <section id="legend-panel"><h2>Legenda</h2></section>
+            <section id="info-panel" aria-live="polite">
+              <h2>Info</h2>
+              <p class="note">Klik kecamatan untuk melihat detail.</p>
+            </section>
+          </aside>
+        </div>
+        <p class="note" style="margin-bottom: 32px">
+          klik untuk detail di panel Info. Satuan: m².
+        </p>
+      </div>
+    </main>
+    <footer id="site-footer"></footer>
+    <script src="data/Total2025_1.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/peta.js"></script>
+  </body>
+</html>

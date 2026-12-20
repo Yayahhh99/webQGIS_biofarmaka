@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tentang · SIG Biofarmaka Semarang</title>
+    <meta
+      name="description"
+      content="Metodologi, keterbatasan data, dan glosarium SIG Tanaman Biofarmaka Kota Semarang."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Lewati ke konten</a>
+    <header id="site-nav"></header>
+    <main id="main">
+      <div class="wrap">
+        <header class="page-head">
+          <p class="eyebrow">Tentang proyek</p>
+          <h1>Membaca biofarmaka Kota Semarang</h1>
+          <p class="lead">
+            Sistem informasi geografis sederhana untuk melihat sebaran dan
+            perubahan luas panen tanaman biofarmaka per kecamatan, tahun
+            2024–2025.
+          </p>
+        </header>
+
+        <section class="blk" aria-labelledby="method-heading">
+          <div class="section-heading">
+            <h2 id="method-heading">Metodologi</h2>
+          </div>
+          <div class="about-grid">
+            <article class="panel about-card">
+              <h3>Data dan satuan</h3>
+              <p>
+                Angka berasal dari atribut layer
+                <em>KotaSemarangBiofarmaka2024</em> untuk 16 kecamatan, dengan
+                kunci wilayah WADMKC. Kolom yang dipakai adalah Total2024, Total
+                2025, dan Selisih.
+              </p>
+            </article>
+            <article class="panel about-card">
+              <h3>Perhitungan</h3>
+              <p>
+                Selisih dihitung sebagai total 2025 − total 2024. Perubahan
+                persen memakai total 2024 sebagai penyebut; kecamatan yang baru
+                tercatat pada 2025 ditandai “baru”, sedangkan yang tidak
+                memiliki angka pada kedua tahun masuk kategori “Tidak ada data”.
+                Seluruh perhitungan berjalan di peramban.
+              </p>
+            </article>
+            <article class="panel about-card">
+              <h3>Integrasi peta</h3>
+              <p>
+                Ekspor QGIS
+                <code
+                  >qgis2web_2026_12_08-12_11_50_001000/qgis2web_2026_12_08-12_11_50_001000/data/Total2025_1.js</code
+                >
+                berisi 16 kecamatan dengan kolom Total2024, Total 2025, dan
+                Selisih, dan kini menjadi sumber data layer pada
+                <a href="peta.html">peta interaktif</a>. Peta, tabel, dan
+                statistik memakai data yang sama, sehingga warna dan angka
+                selalu sejalan.
+              </p>
+            </article>
+            <article class="panel about-card">
+              <h3>Keterbatasan</h3>
+              <p>
+                Nilai 0 kemungkinan berarti data belum tercatat, bukan kepastian
+                tidak ada produksi. Satuan resmi belum dapat diverifikasi.
+                Perbandingan hanya mencakup dua tahun sehingga belum menunjukkan
+                tren jangka panjang.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="blk" aria-labelledby="glossary-heading">
+          <div class="section-heading">
+            <div>
+              <h2 id="glossary-heading">Glosarium</h2>
+              <p class="note">Istilah yang dipakai di seluruh halaman.</p>
+            </div>
+          </div>
+          <dl class="about-grid">
+            <div class="panel about-card">
+              <dt>Biofarmaka</dt>
+              <dd>
+                Tanaman obat dan bahan alami, seperti jahe, kunyit, dan kencur,
+                yang dibudidayakan untuk kebutuhan kesehatan.
+              </dd>
+            </div>
+            <div class="panel about-card">
+              <dt>Selisih</dt>
+              <dd>
+                Perubahan nilai luas penen antara 2025 dan 2024. Nilai positif
+                berarti naik, negatif berarti turun.
+              </dd>
+            </div>
+            <div class="panel about-card">
+              <dt>WADMKC</dt>
+              <dd>
+                Nama kecamatan pada atribut layer yang menjadi kunci pencocokan
+                antara peta dan tabel.
+              </dd>
+            </div>
+            <div class="panel about-card">
+              <dt>Kontribusi</dt>
+              <dd>
+                Bagian nilai satu kecamatan terhadap total kota pada tahun 2025,
+                dinyatakan dalam persen.
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="blk" aria-labelledby="next-heading">
+          <div class="section-heading">
+            <div>
+              <h2 id="next-heading">Jelajahi data</h2>
+              <p class="note">Tiga tampilan, satu dataset.</p>
+            </div>
+          </div>
+          <div class="about-grid">
+            <article class="panel about-card">
+              <h3><a href="peta.html">Peta interaktif</a></h3>
+              <p>
+                Lihat sebaran per kecamatan, ganti tahun, dan periksa legenda
+                kelas.
+              </p>
+            </article>
+            <article class="panel about-card">
+              <h3><a href="statistik.html">Statistik</a></h3>
+              <p>
+                Bandingkan 2024 dan 2025 serta lihat arah perubahan tiap
+                kecamatan.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer id="site-footer"></footer>
+    <script src="data/Total2025_1.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
